@@ -108,7 +108,7 @@ function openDish(dish) {
     if (!cover.naturalWidth || !slides.contains(cover)) return;
     let ratio = cover.naturalWidth / cover.naturalHeight;
     if (cover.classList.contains('turn-left')) ratio = 1 / ratio;
-    viewer.style.setProperty('--ratio', cover.classList.contains('brisket-photo') ? 1.5 : ratio);
+    viewer.style.setProperty('--ratio', cover.matches('.brisket-photo, .rice-cover') ? 1.5 : ratio);
   }
   viewer.style.removeProperty('--ratio');
   cover.onload = sizeGallery;

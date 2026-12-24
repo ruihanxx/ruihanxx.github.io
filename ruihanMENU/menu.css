@@ -322,7 +322,10 @@ dialog::backdrop { background: #1a110fba; }
   pointer-events: none;
 }
 
-/* Center the pot and crop out the rice bowl above it before rotation. */
+/* Crop positions use the original axes, before the quarter turn. */
+img.rice-cover { object-fit: cover; object-position: 50% 96%; }
+img.rice-detail { object-fit: cover; object-position: 30% 50%; }
+#picks .rice-cover { object-position: 50% 66%; }
 img.brisket-photo { object-fit: cover; object-position: 50% 91%; }
 #picks .brisket-photo { object-position: 50% 65%; }
 
