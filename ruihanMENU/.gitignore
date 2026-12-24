@@ -1,0 +1,5 @@
+# Keep full-resolution originals with camera metadata local.
+/*.jpg
+/*.png
+/*.heic
+.DS_Store

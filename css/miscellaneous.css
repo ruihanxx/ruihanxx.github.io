@@ -1,0 +1,37 @@
+.menu-preview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7em;
+  width: min(48rem, 100%);
+}
+
+.menu-preview img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.menu-preview span {
+  grid-column: 1 / -1;
+}
+
+.menu-preview:hover {
+  border: 0;
+  text-decoration: underline;
+}
+
+@media (max-width: 40rem) {
+  #tlayout, #tlayout tbody, #tlayout tr, #layout-content { display: block; }
+  #layout-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding: .75rem 1rem;
+  }
+  #layout-menu .menu-category { width: 100%; margin: 0; }
+  #layout-menu .menu-item { padding: 0; text-indent: 0; }
+  #layout-menu a { margin: 0; }
+  .menu-preview { gap: .45rem; }
+  .menu-preview img { aspect-ratio: 1; }
+}

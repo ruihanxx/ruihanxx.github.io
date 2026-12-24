@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ruihan Xu’s home cooking, from Chongqing wan za noodles to garlic spaghetti with black truffle Gouda. Browse the photo menu by course and cuisine.">
+  <title>Ruihan’s Menu | Ruihan Xu</title>
+  <link rel="stylesheet" href="menu.css">
+  <script defer src="vendor/markdown-it-15.2.1.min.js"></script>
+  <script defer src="menu.js"></script>
+</head>
+<body>
+  <header>
+    <nav aria-label="Breadcrumb">
+      <a href="../index.html">Ruihan Xu</a>
+      <span aria-hidden="true">/</span>
+      <a href="../miscellaneous.html">Miscellaneous</a>
+    </nav>
+    <button id="picks-button" aria-haspopup="dialog" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 18h20M3.5 15a8.5 8.5 0 0 1 17 0zM12 6.5V4m-1.5 0h3"/>
+      </svg>
+      My picks <span id="count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <h1>Ruihan’s Menu</h1>
+    <form id="filters" hidden>
+      <div role="group" aria-labelledby="course-label">
+        <span id="course-label">Course</span>
+        <label><input type="radio" name="course" value="" checked>All</label>
+        <label><input type="radio" name="course" value="Appetizer">Appetizer</label>
+        <label><input type="radio" name="course" value="Primi">Primi</label>
+        <label><input type="radio" name="course" value="Main course">Main course</label>
+      </div>
+      <div role="group" aria-labelledby="cuisine-label">
+        <span id="cuisine-label">Cuisine</span>
+        <label><input type="radio" name="cuisine" value="" checked>All</label>
+        <label><input type="radio" name="cuisine" value="Western">Western</label>
+        <label><input type="radio" name="cuisine" value="Asian">Asian</label>
+      </div>
+    </form>
+    <p class="sr-only" id="result" role="status"></p>
+
+    <!-- 故事在 stories/ 下按菜名分文件管理。额外的照片用隐藏的 img 放在封面链接后，只有弹窗会显示。 -->
+    <section>
+      <h2>Appetizers</h2>
+      <div class="dishes">
+        <article data-story="stories/蜜瓜火腿.md">
+          <div class="photos">
+            <a href="images/prosciutto-and-melon.webp"><img src="images/prosciutto-and-melon.webp" alt="Thin slices of prosciutto folded over a ring of melon"></a>
+          </div>
+          <div class="details">
+            <h3>Prosciutto &amp; Melon</h3>
+            <p lang="zh-Hans">蜜瓜火腿</p>
+            <p class="tags"><span>Appetizer</span><span>Western</span></p>
+          </div>
+        </article>
+        <article data-story="stories/酸辣柠檬腌海鲜碗.md">
+          <div class="photos">
+            <a href="images/spicy-lemon-marinated-seafood-bowl.webp"><img src="images/spicy-lemon-marinated-seafood-bowl.webp" class="turn-left" alt="Seafood marinated with lemon, cilantro and chili oil"></a>
+          </div>
+          <div class="details">
+            <h3>Spicy Lemon Seafood Bowl</h3>
+            <p lang="zh-Hans">酸辣柠檬腌海鲜碗</p>
+            <p class="tags"><span>Appetizer</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/脆皮大肠.md">
+          <div class="photos">
+            <a href="images/crispy-pork-intestines.webp"><img src="images/crispy-pork-intestines.webp" alt="Crisp pieces of pork intestine with pickled radish and dipping sauce"></a>
+          </div>
+          <div class="details">
+            <h3>Crispy Pork Intestines</h3>
+            <p lang="zh-Hans">脆皮大肠</p>
+            <p class="tags"><span>Appetizer</span><span>Asian</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Primi</h2>
+      <div class="dishes">
+        <article data-story="stories/黑松露芝士蒜香意面.md">
+          <div class="photos">
+            <a href="images/black-truffle-gouda-garlic-spaghetti.webp"><img src="images/black-truffle-gouda-garlic-spaghetti.webp" alt="Garlic spaghetti with black truffle Gouda and a sprinkling of herbs" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Garlic Spaghetti with Black Truffle Gouda</h3>
+            <p lang="zh-Hans">黑松露芝士蒜香意面</p>
+            <p class="tags"><span>Primi</span><span>Western</span></p>
+          </div>
+        </article>
+        <article data-story="stories/重庆豌杂面.md">
+          <div class="photos">
+            <a href="images/chongqing-wanza-noodles.webp"><img src="images/chongqing-wanza-noodles.webp" alt="Chongqing wan za noodles topped with minced pork, yellow peas, scallions and cilantro" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Chongqing Wan Za Noodles</h3>
+            <p lang="zh-Hans">重庆豌杂面</p>
+            <p class="tags"><span>Primi</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/腊味煲仔饭.md">
+          <div class="photos">
+            <a href="images/clay-pot-rice-with-cured-pork-and-sausage.webp"><img src="images/clay-pot-rice-with-cured-pork-and-sausage.webp" class="turn-left" alt="Clay pot rice with Chinese sausage, cured pork belly and scallions" loading="lazy"></a>
+            <img hidden src="images/clay-pot-rice-with-chinese-sausage.webp" class="turn-left" alt="A second clay pot of rice topped with Chinese sausage and scallions" loading="lazy">
+          </div>
+          <div class="details">
+            <h3>Cantonese Clay Pot Rice</h3>
+            <p lang="zh-Hans">腊味煲仔饭</p>
+            <p class="tags"><span>Primi</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/老妈蹄花.md">
+          <div class="photos">
+            <a href="images/laoma-tihua.webp"><img src="images/laoma-tihua.webp" alt="Pork trotters and fresh cilantro in a pale broth" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Pork Trotter Soup</h3>
+            <p lang="zh-Hans">老妈蹄花</p>
+            <p class="tags"><span>Primi</span><span>Asian</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Main Courses</h2>
+      <div class="dishes">
+        <article data-story="stories/蒜香煎鳕鱼排.md">
+          <div class="photos">
+            <a href="images/pan-seared-cod-with-garlic.webp"><img src="images/pan-seared-cod-with-garlic.webp" alt="Golden pan-seared cod fillets topped with garlic cloves and herbs" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Pan-Seared Cod with Garlic</h3>
+            <p lang="zh-Hans">蒜香煎鳕鱼排</p>
+            <p class="tags"><span>Main course</span><span>Western</span></p>
+          </div>
+        </article>
+        <article data-story="stories/红烧肉.md">
+          <div class="photos">
+            <a href="images/red-braised-pork-belly.webp"><img src="images/red-braised-pork-belly.webp" alt="Cubes of glazed pork belly simmering in a clay pot" loading="lazy"></a>
+            <img hidden src="images/red-braised-pork-belly-clay-pot.webp" alt="A second pot of red-braised pork belly with dried chilies" loading="lazy">
+          </div>
+          <div class="details">
+            <h3>Red-Braised Pork Belly</h3>
+            <p lang="zh-Hans">红烧肉</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/纽约客牛排（五分熟）.md">
+          <div class="photos">
+            <a href="images/new-york-strip-steak-medium.webp"><img src="images/new-york-strip-steak-medium.webp" alt="Sliced New York strip steak cooked medium, served with roasted garlic" loading="lazy"></a>
+            <img hidden src="images/new-york-strip-steak-on-foil.webp" alt="A sliced New York strip steak with a seared fat cap and pink center resting on foil" loading="lazy">
+          </div>
+          <div class="details">
+            <h3>New York Strip Steak (Medium)</h3>
+            <p lang="zh-Hans">纽约客牛排（五分熟）</p>
+            <p class="tags"><span>Main course</span><span>Western</span></p>
+          </div>
+        </article>
+        <article data-story="stories/红烩牛尾.md">
+          <div class="photos">
+            <a href="images/tomato-braised-oxtail.webp"><img src="images/tomato-braised-oxtail.webp" alt="Oxtail in a tomato sauce with carrots, potatoes and sliced baguette" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Tomato-Braised Oxtail</h3>
+            <p lang="zh-Hans">红烩牛尾</p>
+            <p class="tags"><span>Main course</span><span>Western</span></p>
+          </div>
+        </article>
+        <article data-story="stories/水煮牛肉.md">
+          <div class="photos">
+            <a href="images/sichuan-beef-in-chili-oil.webp"><img src="images/sichuan-beef-in-chili-oil.webp" alt="Thinly sliced beef in a red broth with crushed chilies" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Sichuan Beef in Chili Oil</h3>
+            <p lang="zh-Hans">水煮牛肉</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/烤箱干蒸排骨.md">
+          <div class="photos">
+            <a href="images/oven-dry-steamed-spare-ribs.webp"><img src="images/oven-dry-steamed-spare-ribs.webp" alt="Pork spare ribs dry-steamed in the oven on parchment and topped with scallions" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Oven-Steamed Spare Ribs</h3>
+            <p lang="zh-Hans">烤箱干蒸排骨</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/东坡肘子.md">
+          <div class="photos">
+            <a href="images/dongpo-pork-hock.webp"><img src="images/dongpo-pork-hock.webp" alt="Glazed Dongpo pork hock surrounded by leafy greens" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Dongpo Pork Hock</h3>
+            <p lang="zh-Hans">东坡肘子</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/红烧猪蹄.md">
+          <div class="photos">
+            <a href="images/red-braised-pork-trotters.webp"><img src="images/red-braised-pork-trotters.webp" alt="Red-braised pork trotters steaming in a white clay pot" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Red-Braised Pork Trotters</h3>
+            <p lang="zh-Hans">红烧猪蹄</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/干锅千页豆腐.md">
+          <div class="photos">
+            <a href="images/dry-pot-qianye-tofu.webp"><img src="images/dry-pot-qianye-tofu.webp" class="turn-left" alt="Golden slices of dry pot Qianye tofu with peppers and red onion" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Dry Pot Qianye Tofu</h3>
+            <p lang="zh-Hans">干锅千页豆腐</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/啫啫鸡煲.md">
+          <div class="photos">
+            <a href="images/clay-pot-chicken.webp"><img src="images/clay-pot-chicken.webp" alt="Chicken wings braised with garlic and onions in a clay pot" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Clay Pot Chicken</h3>
+            <p lang="zh-Hans">啫啫鸡煲</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/金蒜牛仔骨.md">
+          <div class="photos">
+            <a href="images/golden-garlic-beef-short-ribs.webp"><img src="images/golden-garlic-beef-short-ribs.webp" class="turn-left" alt="Glazed beef short ribs topped with golden fried garlic cloves" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Beef Short Ribs with Golden Garlic</h3>
+            <p lang="zh-Hans">金蒜牛仔骨</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/把子肉.md">
+          <div class="photos">
+            <a href="images/bazi-rou.webp"><img src="images/bazi-rou.webp" alt="Slices of braised pork belly with tiger skin eggs and blistered green peppers" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Pork Belly, Tiger Skin Eggs &amp; Tiger Skin Green Peppers</h3>
+            <p lang="zh-Hans">把子肉</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/香酥排骨.md">
+          <div class="photos">
+            <a href="images/crispy-fried-ribs.webp"><img src="images/crispy-fried-ribs.webp" alt="Bite-size pork ribs fried until crisp and golden" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Crispy Fried Ribs</h3>
+            <p lang="zh-Hans">香酥排骨</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/广式牛坑腩煲.md">
+          <div class="photos">
+            <a href="images/cantonese-beef-brisket-clay-pot.webp"><img src="images/cantonese-beef-brisket-clay-pot.webp" class="turn-left brisket-photo" alt="Cantonese clay pot of beef brisket and radish topped with cilantro" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Cantonese Beef Brisket Pot</h3>
+            <p lang="zh-Hans">广式牛坑腩煲</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/火爆甲鱼.md">
+          <div class="photos">
+            <a href="images/flash-fried-softshell-turtle.webp"><img src="images/flash-fried-softshell-turtle.webp" alt="Softshell turtle stir-fried with strips of red chili" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Flash-Fried Softshell Turtle</h3>
+            <p lang="zh-Hans">火爆甲鱼</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="../miscellaneous.html">Miscellaneous</a>
+    <a href="#">Back to top</a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="caption">
+    <button class="close" aria-label="Close dish" autofocus>×</button>
+    <div class="viewer-content">
+      <div class="gallery">
+        <div id="slides" role="region" aria-label="Dish photos"></div>
+        <div id="photo-dots" aria-label="Choose a photo" role="group"></div>
+        <span class="sr-only" id="position" aria-live="polite"></span>
+      </div>
+      <div class="dish-info">
+        <h2 id="caption"></h2>
+        <p id="chinese-name" lang="zh-Hans"></p>
+        <div class="tags"></div>
+        <div id="dish-story" dir="auto"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="picks" aria-labelledby="picks-title">
+    <button class="close" aria-label="Close picks" autofocus>×</button>
+    <h2 id="picks-title">My picks</h2>
+    <p id="empty">Use the + beside a dish to add it here.</p>
+    <ul></ul>
+    <button id="copy">Copy list</button>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+</body>
+</html>

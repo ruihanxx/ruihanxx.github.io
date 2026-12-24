@@ -1,0 +1,15 @@
+# jemdoc: menu{MENU}{miscellaneous.html}, showsource, title{Miscellaneous | Ruihan Xu}, addcss{css/miscellaneous.css}
+# Rebuild with python3 jemdoc -c miscellaneous.conf miscellaneous.jemdoc
+= Miscellaneous
+
+~~~
+{}{raw}
+<h2><a href="ruihanMENU/index.html">Ruihan’s Menu</a></h2>
+<p>Browse my home cooking by course or cuisine.</p>
+<a class="menu-preview" href="ruihanMENU/index.html">
+  <img src="ruihanMENU/images/prosciutto-and-melon.webp" alt="Prosciutto and melon" />
+  <img src="ruihanMENU/images/chongqing-wanza-noodles.webp" alt="Chongqing wan za noodles" />
+  <img src="ruihanMENU/images/pan-seared-cod-with-garlic.webp" alt="Pan-seared cod with garlic" />
+  <span>View the menu</span>
+</a>
+~~~
