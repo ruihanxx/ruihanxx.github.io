@@ -201,7 +201,8 @@ article {
 
 /* Swap the box dimensions before the quarter turn to preserve the framing. */
 .turn-left { rotate: -90deg; }
-.photos a:has(.turn-left), .photo-frame:has(.turn-left) {
+.turn-right { rotate: 90deg; }
+.photos a:has(.turn-left, .turn-right), .photo-frame:has(.turn-left, .turn-right) {
   display: grid;
   grid-template: 100% / 100%;
   place-items: center;
@@ -209,7 +210,7 @@ article {
   overflow: clip;
 }
 
-.photos .turn-left, .photo-frame .turn-left {
+:is(.photos, .photo-frame) :is(.turn-left, .turn-right) {
   width: 100cqh;
   height: 100cqw;
   max-width: none;
@@ -328,6 +329,15 @@ img.rice-detail { object-fit: cover; object-position: 30% 50%; }
 #picks .rice-cover { object-position: 50% 66%; }
 img.brisket-photo { object-fit: cover; object-position: 50% 91%; }
 #picks .brisket-photo { object-position: 50% 65%; }
+
+/* Keep the pot centered and the cutting board outside the landscape frame. */
+.photos .trotters-photo, .photo-frame .trotters-photo {
+  object-fit: cover;
+  object-position: 46% 50%;
+  scale: 1.2;
+  translate: 8.5cqw 0;
+}
+#picks .trotters-photo { object-position: 50% 80%; }
 
 #photo-dots {
   position: absolute;
