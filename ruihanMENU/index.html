@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ruihan Xu’s home cooking, from Chongqing wan za noodles to garlic spaghetti with black truffle Gouda. Browse the photo menu by course and cuisine.">
+  <meta name="description" content="Ruihan Xu’s home cooking, from Chongqing wan za noodles to garlic spaghetti with black truffle Gouda. Browse the photo menu by course, cuisine and chef.">
   <title>Ruihan’s Menu | Ruihan Xu</title>
   <link rel="stylesheet" href="menu.css">
   <script defer src="vendor/markdown-it-15.2.1.min.js"></script>
@@ -40,8 +40,17 @@
         <label><input type="radio" name="cuisine" value="Western">Western</label>
         <label><input type="radio" name="cuisine" value="Asian">Asian</label>
       </div>
+      <div role="group" aria-labelledby="chef-label">
+        <span id="chef-label">Chef</span>
+        <label><input type="radio" name="chef" value="" checked>All</label>
+        <label><input type="radio" name="chef" value="Chef Ming">Chef Ming exclusive</label>
+      </div>
     </form>
     <p class="sr-only" id="result" role="status"></p>
+    <div id="no-match" hidden>
+      <p>No dishes match these filters.</p>
+      <button type="button" id="clear-filters">Show all dishes</button>
+    </div>
 
     <!-- 故事在 stories/ 下按菜名分文件管理。额外的照片用隐藏的 img 放在封面链接后，只有弹窗会显示。 -->
     <section>
@@ -77,6 +86,26 @@
             <p class="tags"><span>Appetizer</span><span>Asian</span></p>
           </div>
         </article>
+        <article data-story="stories/鸡肉鹰嘴豆沙拉.md">
+          <div class="photos">
+            <a href="images/chicken-chickpea-salad.webp"><img src="images/chicken-chickpea-salad.webp" alt="Chicken strips and chickpeas on mixed greens with halved cherry tomatoes" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Chicken &amp; Chickpea Salad</h3>
+            <p lang="zh-Hans">鸡肉鹰嘴豆沙拉</p>
+            <p class="tags"><span>Appetizer</span><span>Western</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/九转大肠.md">
+          <div class="photos">
+            <a href="images/nine-turn-pork-intestines.webp"><img src="images/nine-turn-pork-intestines.webp" alt="Glazed rolls of pork intestine topped with chopped cilantro" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Nine-Turn Braised Pork Intestines</h3>
+            <p lang="zh-Hans">九转大肠</p>
+            <p class="tags"><span>Appetizer</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -103,7 +132,7 @@
             <p class="tags"><span>Primi</span><span>Asian</span></p>
           </div>
         </article>
-        <article data-story="stories/腊味煲仔饭.md">
+        <article data-story="stories/腊味煲仔饭.md" data-gallery-ratio="1.5">
           <div class="photos">
             <a href="images/clay-pot-rice-with-cured-pork-and-sausage.webp"><img src="images/clay-pot-rice-with-cured-pork-and-sausage.webp" class="turn-left rice-cover" alt="Clay pot rice with Chinese sausage, cured pork belly and scallions" loading="lazy"></a>
             <img hidden src="images/clay-pot-rice-with-chinese-sausage.webp" class="turn-left rice-detail" alt="A second clay pot of rice topped with Chinese sausage and scallions" loading="lazy">
@@ -202,9 +231,10 @@
             <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
           </div>
         </article>
-        <article data-story="stories/红烧猪蹄.md">
+        <article data-story="stories/红烧猪蹄.md" data-gallery-ratio="1.5">
           <div class="photos">
             <a href="images/red-braised-pork-trotters.webp"><img src="images/red-braised-pork-trotters.webp" class="turn-right trotters-photo" alt="Red-braised pork trotters steaming in a white clay pot" loading="lazy"></a>
+            <img hidden src="images/red-braised-pork-trotters-bowl.webp" class="gallery-crop" alt="A bowl of glossy red-braised pork trotters served with white rice" loading="lazy">
           </div>
           <div class="details">
             <h3>Red-Braised Pork Trotters</h3>
@@ -222,9 +252,10 @@
             <p class="tags"><span>Main course</span><span>Asian</span></p>
           </div>
         </article>
-        <article data-story="stories/啫啫鸡煲.md">
+        <article data-story="stories/啫啫鸡煲.md" data-gallery-ratio="1.18">
           <div class="photos">
-            <a href="images/clay-pot-chicken.webp"><img src="images/clay-pot-chicken.webp" alt="Chicken wings braised with garlic and onions in a clay pot" loading="lazy"></a>
+            <a href="images/clay-pot-chicken.webp"><img src="images/clay-pot-chicken.webp" class="gallery-crop" alt="Chicken wings braised with garlic and onions in a clay pot" loading="lazy"></a>
+            <img hidden src="images/clay-pot-chicken-close-up.webp" class="gallery-crop" alt="Close-up of glazed chicken wings and garlic cloves in a clay pot" loading="lazy">
           </div>
           <div class="details">
             <h3>Clay Pot Chicken</h3>
@@ -262,7 +293,7 @@
             <p class="tags"><span>Main course</span><span>Asian</span></p>
           </div>
         </article>
-        <article data-story="stories/广式牛坑腩煲.md">
+        <article data-story="stories/广式牛坑腩煲.md" data-gallery-ratio="1.5">
           <div class="photos">
             <a href="images/cantonese-beef-brisket-clay-pot.webp"><img src="images/cantonese-beef-brisket-clay-pot.webp" class="turn-left brisket-photo" alt="Cantonese clay pot of beef brisket and radish topped with cilantro" loading="lazy"></a>
           </div>
@@ -280,6 +311,86 @@
             <h3>Flash-Fried Softshell Turtle</h3>
             <p lang="zh-Hans">火爆甲鱼</p>
             <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/家烧黄鱼.md">
+          <div class="photos">
+            <a href="images/home-style-braised-yellow-croaker.webp"><img src="images/home-style-braised-yellow-croaker.webp" alt="Two whole yellow croakers braised with ginger, garlic and scallions" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Home-Style Braised Yellow Croaker</h3>
+            <p lang="zh-Hans">家烧黄鱼</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/清蒸鲈鱼.md">
+          <div class="photos">
+            <a href="images/steamed-sea-bass.webp"><img src="images/steamed-sea-bass.webp" alt="Whole steamed sea bass in soy sauce topped with strips of scallion and red pepper" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Steamed Sea Bass</h3>
+            <p lang="zh-Hans">清蒸鲈鱼</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/广式蒸鸡.md">
+          <div class="photos">
+            <a href="images/cantonese-steamed-chicken.webp"><img src="images/cantonese-steamed-chicken.webp" alt="Cantonese steamed chicken with cilantro and two dipping sauces" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Cantonese Steamed Chicken</h3>
+            <p lang="zh-Hans">广式蒸鸡</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/辣子鸡.md">
+          <div class="photos">
+            <a href="images/sichuan-chili-chicken.webp"><img src="images/sichuan-chili-chicken.webp" class="turn-left" alt="Browned chicken pieces tossed with dried chilies, sesame seeds and scallions" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Sichuan Chili Chicken</h3>
+            <p lang="zh-Hans">辣子鸡</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
+          </div>
+        </article>
+        <article data-story="stories/慢烤prime肋眼佐土豆泥.md">
+          <div class="photos">
+            <a href="images/slow-roasted-prime-ribeye-with-mashed-potatoes.webp"><img src="images/slow-roasted-prime-ribeye-with-mashed-potatoes.webp" class="turn-right" alt="Slow-roasted prime ribeye with mashed potatoes, gravy, mushrooms and spinach" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Slow-Roasted Prime Ribeye with Mashed Potatoes</h3>
+            <p lang="zh-Hans">慢烤prime肋眼佐土豆泥</p>
+            <p class="tags"><span>Main course</span><span>Western</span></p>
+          </div>
+        </article>
+        <article data-story="stories/临沂炒鸡.md">
+          <div class="photos">
+            <a href="images/linyi-stir-fried-chicken.webp"><img src="images/linyi-stir-fried-chicken.webp" alt="Linyi-style chicken stir-fried with peppers, onions and scallions in a wok" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Linyi-Style Stir-Fried Chicken</h3>
+            <p lang="zh-Hans">临沂炒鸡</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/姜葱炒蟹.md">
+          <div class="photos">
+            <a href="images/ginger-scallion-crab.webp"><img src="images/ginger-scallion-crab.webp" alt="Cracked crab claws and shells stir-fried with ginger and scallions" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Ginger &amp; Scallion Crab</h3>
+            <p lang="zh-Hans">姜葱炒蟹</p>
+            <p class="tags"><span>Main course</span><span>Asian</span><span class="chef">Chef Ming</span></p>
+          </div>
+        </article>
+        <article data-story="stories/葱香焗牛仔骨.md">
+          <div class="photos">
+            <a href="images/baked-beef-short-ribs-with-scallions.webp"><img src="images/baked-beef-short-ribs-with-scallions.webp" alt="Beef short ribs baked with scallions, mushrooms and pearl onions" loading="lazy"></a>
+          </div>
+          <div class="details">
+            <h3>Baked Beef Short Ribs with Scallions</h3>
+            <p lang="zh-Hans">葱香焗牛仔骨</p>
+            <p class="tags"><span>Main course</span><span>Asian</span></p>
           </div>
         </article>
       </div>

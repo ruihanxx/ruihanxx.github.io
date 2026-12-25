@@ -112,16 +112,17 @@ main > h1::before, main > h1::after {
 main > h1::after { transform: scaleX(-1); }
 
 #filters {
+  --filter-gap: clamp(.85rem, 1.5vw, 1.25rem);
   justify-content: center;
   border-block: 1px solid var(--line);
   padding: .95rem 0;
-  gap: 1.6rem;
+  gap: var(--filter-gap);
 }
 
 [role="group"] { gap: .25rem; }
 [role="group"] + [role="group"] {
   border-left: 1px solid var(--line);
-  padding-left: 1.6rem;
+  padding-left: var(--filter-gap);
 }
 
 [role="group"] span {
@@ -135,7 +136,7 @@ label {
   position: relative;
   cursor: pointer;
   font-size: .9375rem;
-  padding: .45rem .85rem;
+  padding: .45rem clamp(.55rem, .9vw, .8rem);
   border-radius: 2rem;
   white-space: nowrap;
 }
@@ -145,6 +146,9 @@ label:has(:checked), .pick[aria-pressed="true"], #copy {
   background: var(--wine);
   color: white;
 }
+
+#no-match { margin: 3rem auto; text-align: center; color: var(--muted); }
+#clear-filters { color: var(--wine); padding: .6rem; text-decoration: underline; }
 
 section { margin-top: 2.3rem; }
 section:not([hidden]) ~ section { margin-top: 3rem; }
@@ -323,6 +327,8 @@ dialog::backdrop { background: #1a110fba; }
   pointer-events: none;
 }
 
+.photo-frame img.gallery-crop { object-fit: cover; }
+
 /* Crop positions use the original axes, before the quarter turn. */
 img.rice-cover { object-fit: cover; object-position: 50% 96%; }
 img.rice-detail { object-fit: cover; object-position: 30% 50%; }
@@ -402,9 +408,13 @@ li button { font-size: .875rem; margin-left: auto; }
 #copy { border-radius: .45rem; padding: .7rem; width: 100%; margin-top: 1rem; }
 #copy-status:not(:empty) { margin-top: .8rem; font-size: .9rem; color: var(--muted); white-space: pre-line; }
 
-@media (max-width: 55rem) {
-  #filters { flex-direction: column; gap: .45rem; }
+@media (max-width: 64rem) {
+  #filters { display: grid; justify-items: start; gap: .35rem; }
+  [role="group"] span { width: 3.6rem; }
   [role="group"] + [role="group"] { padding-left: 0; border: 0; }
+}
+
+@media (max-width: 55rem) {
   .dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
 }
 
@@ -413,7 +423,7 @@ li button { font-size: .875rem; margin-left: auto; }
   nav, #picks-button { gap: .4rem; }
   main > h1 { font-size: clamp(2rem, 8.6vw, 3rem); gap: .25em; margin: .4em 0 .68em; }
   main > h1::before, main > h1::after { width: .92em; }
-  #filters { align-items: flex-start; padding: .65rem 0; }
+  #filters { justify-content: start; padding: .65rem 0; }
   [role="group"] { flex-wrap: wrap; gap: .1rem; }
   [role="group"] span { width: 3.6rem; margin-right: .15rem; }
   label { font-size: .875rem; padding: .5rem .55rem; }

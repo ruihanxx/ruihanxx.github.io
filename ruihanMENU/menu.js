@@ -1,25 +1,33 @@
 const dishes = [...document.querySelectorAll('article')];
 const filters = document.querySelector('#filters');
 const result = document.querySelector('#result');
+const noMatch = document.querySelector('#no-match');
 const dishName = dish => dish.querySelector('h3').textContent;
 
 function filterMenu() {
-  const { course, cuisine } = Object.fromEntries(new FormData(filters));
+  const { course, cuisine, chef } = Object.fromEntries(new FormData(filters));
   let shown = 0;
   for (const dish of dishes) {
     const [courseTag, cuisineTag] = dish.querySelector('.tags').children;
     dish.hidden = Boolean((course && courseTag.textContent !== course) ||
-      (cuisine && cuisineTag.textContent !== cuisine));
+      (cuisine && cuisineTag.textContent !== cuisine) ||
+      (chef && dish.querySelector('.chef')?.textContent !== chef));
     if (!dish.hidden) shown++;
   }
   for (const section of document.querySelectorAll('section')) {
     section.hidden = !section.querySelector('article:not([hidden])');
   }
   result.textContent = shown === 1 ? '1 dish' : shown + ' dishes';
+  noMatch.hidden = shown !== 0;
 }
 
 filters.hidden = false;
 filters.addEventListener('change', filterMenu);
+document.querySelector('#clear-filters').addEventListener('click', () => {
+  filters.reset();
+  filterMenu();
+  filters.querySelector('input:checked').focus();
+});
 filterMenu();
 
 // The carousel contains only the photos belonging to the open dish.
@@ -108,7 +116,7 @@ function openDish(dish) {
     if (!cover.naturalWidth || !slides.contains(cover)) return;
     let ratio = cover.naturalWidth / cover.naturalHeight;
     if (cover.matches('.turn-left, .turn-right')) ratio = 1 / ratio;
-    viewer.style.setProperty('--ratio', cover.matches('.brisket-photo, .rice-cover, .trotters-photo') ? 1.5 : ratio);
+    viewer.style.setProperty('--ratio', dish.dataset.galleryRatio || ratio);
   }
   viewer.style.removeProperty('--ratio');
   cover.onload = sizeGallery;
