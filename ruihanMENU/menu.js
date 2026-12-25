@@ -61,8 +61,17 @@ async function loadStory(path) {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const text = await response.text();
     if (request.signal.aborted || !text.trim()) return;
-    if (markdown) story.innerHTML = markdown.render(text);
-    else story.textContent = text;
+    if (!markdown) {
+      story.textContent = text;
+      return;
+    }
+    // Resolve images relative to the Markdown file before the browser loads them.
+    const template = document.createElement('template');
+    template.innerHTML = markdown.render(text);
+    for (const image of template.content.querySelectorAll('img[src]')) {
+      image.src = new URL(image.getAttribute('src'), response.url).href;
+    }
+    story.replaceChildren(template.content);
   } catch (error) {
     if (!request.signal.aborted) console.warn('Could not load', path, error);
   }

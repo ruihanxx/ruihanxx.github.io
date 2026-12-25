@@ -380,7 +380,9 @@ img.brisket-photo { object-fit: cover; object-position: 50% 91%; }
 #dish-story > * + * { margin-top: .85em; }
 #dish-story :is(h1, h2, h3) { display: block; font-size: 1.18em; font-weight: 600; }
 #dish-story a { color: var(--wine); text-decoration: underline; }
-#dish-story img { max-width: 100%; height: auto; }
+#dish-story img { max-width: 100%; height: auto; border-radius: .45rem; }
+#dish-story p:has(> img + img) { display: flex; align-items: start; gap: .6rem; }
+#dish-story p:has(> img + img) > img { min-width: 0; max-width: none; }
 #dish-story pre { overflow-x: auto; }
 #dish-story blockquote {
   margin-inline: 0;
